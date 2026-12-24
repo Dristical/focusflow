@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+// Zod speeds itself up with generated code. The content security policy forbids that, so it should not try.
+z.config({ jitless: true });
+
 /** Stored data, message payloads and backups are all validated against these schemas. */
 
 const id = z.string().min(1).max(64);
