@@ -1,0 +1,13 @@
+name: Something is not working
+description: Report a problem with FocusFlow
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: And what did you expect instead? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Steps to make it happen, placeholder: "1. Open...\n2. Click..." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Version and browser, placeholder: "FocusFlow 1.0.0, Chrome 140 on Windows 11" }
+    validations: { required: true }
