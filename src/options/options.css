@@ -1,0 +1,35 @@
+.options { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; }
+.options nav { position: sticky; top: 40px; align-self: start; display: grid; gap: 2px; }
+.options nav h1 { margin-bottom: 12px; }
+.options nav a { padding: 6px 10px; margin-left: -10px; border-radius: 7px; color: var(--muted); text-decoration: none; }
+.options nav a:hover { background: var(--accent-soft); color: var(--ink); }
+.options nav a:last-child { margin-top: 14px; color: var(--accent); }
+.options main { display: grid; gap: 44px; }
+.options main > section { scroll-margin-top: 24px; }
+.panel { background: var(--surface); border-radius: 10px; padding: 16px 18px; }
+h3 { font-size: 15px; }
+.list-name { font-weight: 600; border-color: transparent !important; background: none !important; margin-left: -10px; }
+.list-name:hover { border-color: var(--line) !important; }
+.options select { width: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border-radius: 5px; background: var(--accent-soft); overflow-wrap: anywhere; }
+.chips button { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 4px; background: none; cursor: pointer; }
+.chips button:hover { background: var(--line); }
+.field { display: grid; gap: 4px; font-weight: 550; }
+.field input, .field select { font-weight: 400; }
+.setting { grid-template-columns: 1fr auto; align-items: center; min-height: 48px; }
+.setting input { width: 92px; }
+.toggle { display: flex; gap: 10px; cursor: pointer; }
+.toggle input { margin-top: 2px; }
+.toggle span span { display: block; }
+.days { border: 0; margin: 0; padding: 0; gap: 14px; }
+.days legend { font-weight: 550; padding: 0 0 6px; }
+.days label { display: inline-flex; gap: 6px; align-items: center; }
+.plain { display: grid; gap: 6px; padding-left: 18px; list-style: disc; color: var(--muted); }
+.toast { position: fixed; bottom: 20px; left: 50%; translate: -50% 0; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 7px; background: var(--danger); color: light-dark(#fff, #240604); font-size: 15px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.25); }
+@media (max-width: 720px) {
+  .options { grid-template-columns: minmax(0, 1fr); padding: 20px 14px 60px; gap: 24px; }
+  .options nav { position: static; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .options nav h1 { width: 100%; }
+  .options nav a { margin: 0; }
+}

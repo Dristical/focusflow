@@ -1,0 +1,6 @@
+.page-popup { width: 348px; background: var(--surface); }
+.popup { display: grid; gap: 16px; padding: 18px 18px 10px; }
+.popup .tasks { max-height: 190px; overflow-y: auto; }
+.popup nav { justify-content: space-between; margin: 0 -10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.popup .btn { min-width: 0; }
+.clip { overflow: hidden; text-overflow: ellipsis; }

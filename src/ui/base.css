@@ -1,0 +1,80 @@
+@import '@fontsource-variable/schibsted-grotesk';
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#e9efec, #12201b);
+  --surface: light-dark(#fbfdfc, #1a2b25);
+  --raised: light-dark(#ffffff, #21352e);
+  --ink: light-dark(#14261f, #e8f1ec);
+  --muted: light-dark(#51655c, #a3b8ae);
+  --line: light-dark(#ccd8d2, #30473e);
+  --accent: light-dark(#1f6b4f, #74cba6);
+  --on-accent: light-dark(#ffffff, #0d1c16);
+  --accent-soft: light-dark(#d6e8df, #25443a);
+  --signal: light-dark(#e2a300, #f2be3a);
+  --danger: light-dark(#a32a22, #ff9c92);
+
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+/* Chrome gives extension pages its own body font at 75%, so the font has to be set here, not on :root. */
+body { margin: 0; font: 15px/1.5 'Schibsted Grotesk Variable', system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1 { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 650; }
+h2 { font-size: 17px; line-height: 1.3; font-weight: 650; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+button, input, select { font: inherit; color: inherit; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  text-decoration: none;
+  min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--raised); font-weight: 550; cursor: pointer; white-space: nowrap;
+  transition: background-color 0.12s, border-color 0.12s;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: color-mix(in oklab, var(--accent), var(--ink) 15%); }
+.btn.quiet { background: none; border-color: transparent; color: var(--muted); }
+.btn.quiet:hover { background: var(--accent-soft); color: var(--ink); }
+.btn.danger { color: var(--danger); }
+.btn.icon { padding: 0; width: 32px; min-height: 32px; flex: none; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+
+input:not([type='checkbox'], [type='file']), select {
+  min-height: 36px; width: 100%; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--raised);
+}
+input::placeholder { color: var(--muted); opacity: 1; }
+input[type='checkbox'] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); flex: none; }
+
+.row { display: flex; align-items: center; gap: 8px; }
+.row.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+.stack { display: grid; gap: 12px; align-content: start; }
+.error { color: var(--danger); font-size: 13px; }
+
+.timer { display: grid; gap: 10px; }
+.timer-clock { font-size: var(--clock, 56px); line-height: 1; font-weight: 600; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.timer-clock .colon { font-variant-numeric: normal; }
+.timer-track { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.timer-track > div { height: 100%; background: var(--accent); transform-origin: left; transition: transform 0.9s linear; }
+.timer[data-running='true'][data-phase='focus'] .timer-track > div { background: var(--signal); }
+.lengths { display: flex; gap: 4px; }
+.lengths .btn { min-height: 30px; padding: 0 10px; font-size: 13px; }
+.lengths .btn[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); }
+
+.tasks li { display: flex; align-items: center; gap: 10px; min-height: 40px; border-bottom: 1px solid var(--line); }
+.tasks li:last-child { border-bottom: 0; }
+.tasks label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; overflow-wrap: anywhere; }
+.tasks .done { color: var(--muted); text-decoration: line-through; }
+
+.skeleton { min-height: 220px; display: grid; place-items: center; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
